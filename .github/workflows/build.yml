@@ -9,6 +9,13 @@ jobs:
         with:
           distribution: temurin
           java-version: 17
+      - name: Download Bangla model
+        working-directory: android/SherpaOnnx/app/src/main/assets
+        run: |
+          wget -q https://github.com/k2-fsa/sherpa-onnx/releases/download/asr-models/sherpa-onnx-streaming-zipformer-bn-vosk-2026-02-09.tar.bz2
+          tar xf sherpa-onnx-streaming-zipformer-bn-vosk-2026-02-09.tar.bz2
+          mkdir -p bn-model
+          cp sherpa-onnx-streaming-zipformer-bn-vosk-2026-02-09/{encoder.onnx,decoder.onnx,joiner.onnx,tokens.txt,bpe.model} bn-model/
       - name: Build debug APK
         working-directory: android/SherpaOnnx
         run: |
