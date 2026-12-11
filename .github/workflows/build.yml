@@ -16,11 +16,16 @@ jobs:
           tar xf sherpa-onnx-streaming-zipformer-bn-vosk-2026-02-09.tar.bz2
           mkdir -p bn-model
           cp sherpa-onnx-streaming-zipformer-bn-vosk-2026-02-09/{encoder.onnx,decoder.onnx,joiner.onnx,tokens.txt,bpe.model} bn-model/
-      - name: Build debug APK
+      - name: Build debug APK with retry
         working-directory: android/SherpaOnnx
         run: |
           chmod +x gradlew
-          ./gradlew assembleDebug
+          for i in 1 2 3; do
+            ./gradlew assembleDebug --refresh-dependencies && exit 0
+            echo "Attempt $i failed, waiting 60 seconds..."
+            sleep 60
+          done
+          exit 1
       - uses: actions/upload-artifact@v4
         with:
           name: apk
